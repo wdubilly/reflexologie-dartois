@@ -109,7 +109,7 @@ const cur = (l: string) => (ici === u(l) ? 'page' : undefined);
         </ul>
       </div>
     </footer>
-    <div class="barre"><a href={tel}>Appeler</a><a href={infos.reservation}>Prendre rendez-vous</a></div>
+    <nav class="barre" aria-label="Contact rapide"><a href={tel}>Appeler</a><a href={infos.reservation}>Prendre rendez-vous</a></nav>
     <script>
       // Ferme les menus au clic extérieur ou avec Échap.
       const menus = document.querySelectorAll<HTMLDetailsElement>('header details');
