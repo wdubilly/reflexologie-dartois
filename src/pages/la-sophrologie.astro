@@ -1,16 +1,62 @@
 ---
 import Page from '../layouts/Page.astro';
-import { u } from '../lib';
+import tarifs from '../data/tarifs.json';
+import { u, infos } from '../lib';
+const seances = tarifs.groupes.find((g) => g.nom === 'Sophrologie')?.seances ?? [];
+const questions: [string, string][] = [
+  ['Quelle est la différence entre sophrologie et hypnose ?', "En sophrologie, vous restez conscient et actif du début à la fin. Vous apprenez des exercices que vous pouvez refaire seul. L'hypnose s'appuie davantage sur un état de conscience modifié et sur les suggestions du praticien."],
+  ['Faut-il être souple ou sportif ?', "Non. Les mouvements sont doux et se font debout ou assis. Je les adapte à votre condition physique."],
+  ["Et si je n'arrive pas à me détendre ?", "Ce n'est pas un échec. Le but est d'abord d'observer ce que vous ressentez, sans vous forcer. La détente vient souvent avec la pratique."],
+  ['Les séances en visio sont-elles possibles ?', "Oui. Prévoyez un endroit calme, une bonne connexion et un peu de place pour bouger. Prévenez votre entourage pour ne pas être dérangé."],
+  ['À partir de quel âge ?', "Vers 6 ans, dès que l'enfant sait exprimer ce qu'il ressent. Les exercices prennent alors la forme d'histoires et de jeux."],
+  ['La sophrologie est-elle remboursée ?', "La Sécurité sociale ne la rembourse pas. Certaines mutuelles participent dans le cadre des médecines douces : vérifiez votre contrat."],
+];
+const suite: [string, string][] = [['Sophrologie pour préparer un examen', '/sophrologie-examens/'], ['Sophrologie et sommeil', '/sophrologie-sommeil/'], ['La respiration, ça se réapprend', '/blog/la-respiration-ca-se-reapprend/'], ['Réflexologie ou sophrologie : laquelle choisir ?', '/blog/reflexologie-ou-sophrologie/']];
 ---
-<Page suite={[["Sophrologie pour préparer un examen", "/sophrologie-examens/"], ["Sophrologie et sommeil", "/sophrologie-sommeil/"], ["Tarifs des séances", "/tarifs/"], ["Zone d'intervention et visio", "/zone-intervention/"]]} service nom="La sophrologie" title="Sophrologue à Bray-sur-Somme et en visio | Ana Isabel Dartois" description="Sophrologie pour adultes, ados et enfants : gestion du stress, préparation d'un examen, sommeil. Au cabinet près d'Albert, à domicile ou en visio." h1="La sophrologie, des outils qui restent avec vous" chapo="Respiration, relâchement musculaire et visualisation, guidés par la voix.">
-  <h2>Dans quels cas ?</h2>
-  <ul><li><strong>Le quotidien :</strong> mieux vivre le stress, les émotions, le coucher.</li><li><strong>Un événement :</strong> examen, prise de parole, compétition, voyage en avion.</li><li><strong>Un parcours de soins :</strong> trouver du calme, en complément du suivi médical.</li><li><strong>Une habitude ou une peur :</strong> avancer en parallèle d'un accompagnement psychologique.</li></ul>
-  <h2>Le déroulé</h2>
-  <ol><li><strong>Échange.</strong> Nous fixons ensemble un objectif réaliste.</li><li><strong>Pratique.</strong> Je vous guide dans des exercices doux, debout ou assis, adaptés à votre condition physique.</li><li><strong>Partage.</strong> Vous décrivez vos sensations, ce qui oriente la séance suivante.</li></ol>
+<Page service questions={questions} suite={suite} nom="La sophrologie" title="Sophrologue à Bray-sur-Somme et en visio | Ana Isabel Dartois" description="Sophrologie pour adultes, ados et enfants : gestion du stress, préparation d'un examen, sommeil. Au cabinet près d'Albert, à domicile ou en visio." h1="La sophrologie, des outils qui restent avec vous" chapo="Sophrologue à Bray-sur-Somme, près d'Albert et de Péronne, je vous guide par la voix dans des exercices de respiration, de relâchement et de visualisation.">
+  <h2>Qu'est-ce que la sophrologie ?</h2>
+  <p>La sophrologie est une méthode psychocorporelle : elle passe à la fois par le corps et par l'attention. Il n'y a pas de contact physique. Vous restez habillé, conscient, et libre d'ouvrir les yeux ou d'arrêter à tout moment.</p>
+  <p>Le neuropsychiatre Alfonso Caycedo l'a créée en 1960. Elle s'appuie sur trois outils simples :</p>
+  <ul>
+    <li><strong>La respiration contrôlée,</strong> pour ralentir et retrouver un point d'appui.</li>
+    <li><strong>La relaxation dynamique,</strong> des mouvements doux pour relâcher les muscles.</li>
+    <li><strong>La visualisation positive,</strong> pour se préparer en pensée à une situation.</li>
+  </ul>
+
+  <h2>Dans quels cas venir ?</h2>
+  <h3>Gestion du stress et des émotions</h3>
+  <p>Vous vous sentez débordé, vous ruminez ou vous réagissez trop vite. Nous travaillons des exercices courts, à utiliser au moment où la pression monte.</p>
+  <h3>Sommeil</h3>
+  <p>Vous êtes fatigué, mais la tête continue de tourner. La sophrologie aide à préparer le coucher et à mieux vivre les réveils nocturnes. <a href={u('/sophrologie-sommeil/')}>En savoir plus sur la sophrologie et le sommeil</a>.</p>
+  <h3>Préparation d'un événement</h3>
+  <p>Examen, entretien, prise de parole, compétition ou voyage en avion : vous vous entraînez avant le jour J. <a href={u('/sophrologie-examens/')}>Voir la préparation aux examens</a>.</p>
+  <h3>Confiance en soi</h3>
+  <p>Vous doutez de vos capacités ou vous avez du mal à dire non. Les séances vous aident à repérer vos ressources et à vous appuyer dessus.</p>
+  <h3>Accompagnement d'un parcours de soins</h3>
+  <p>Pendant un traitement ou avant une opération, la sophrologie peut offrir des moments de calme. Pour une phobie ou une addiction, elle s'ajoute à un suivi médical ou psychologique.</p>
+
+  <h2>Comment se déroule une séance ?</h2>
+  <ol>
+    <li><strong>L'échange.</strong> Nous faisons le point sur la semaine passée et sur votre objectif.</li>
+    <li><strong>La pratique.</strong> Je vous guide par la voix, debout ou assis.</li>
+    <li><strong>Le partage.</strong> Vous mettez des mots sur vos sensations, ce qui oriente la séance suivante.</li>
+  </ol>
+  <p>Vous repartez avec un enregistrement audio et des consignes simples. C'est cette pratique régulière, entre les séances, qui compte le plus.</p>
+
   <h2>Combien de séances ?</h2>
-  <p>Entre 6 et 10 en moyenne. La première dure jusqu'à 1 h 30, les suivantes environ 1 h. Vous recevez un enregistrement audio après chaque séance : c'est la pratique régulière qui compte le plus.</p>
-  <h2>Où ?</h2>
-  <p>Au cabinet, chez vous dans un rayon de 12 km, ou en visio. À distance, prévoyez un endroit calme et un peu de place pour bouger.</p>
-  <p class="note">La sophrologie ne remplace pas la médecine. Seul un médecin peut poser un diagnostic, prescrire ou modifier un traitement.</p>
-  <p style="margin-top:1.5rem"><a href={u('/blog/reflexologie-ou-sophrologie/')}>Lire : réflexologie ou sophrologie, laquelle choisir ?</a></p>
+  <p>Un accompagnement compte en moyenne 6 à 10 séances. La première dure jusqu'à 1 h 30 : elle sert à comprendre votre situation et à choisir un objectif réaliste. Les suivantes durent environ 1 h. Nous faisons le point en chemin et vous restez libre d'arrêter.</p>
+
+  <h2>Tarifs</h2>
+  {seances.map((s) => <div class="tarif"><div><h3 style="margin:0">{s.nom}, {s.duree}</h3><p>{s.detail}</p></div><div class="prix">{s.prix} €</div></div>)}
+
+  <h2>Adultes, adolescents et enfants</h2>
+  <p>Le vocabulaire, la durée et les exercices changent selon l'âge. Découvrez l'accompagnement des <a href={u('/pour-adulte/')}>adultes</a>, des <a href={u('/pour-adolescent/')}>adolescents</a> et des <a href={u('/pour-enfant/')}>enfants</a>. Des séances de groupe sont aussi possibles <a href={u('/entreprises/')}>en entreprise</a>.</p>
+
+  <h2>Votre sophrologue</h2>
+  <p>J'ai obtenu le certificat professionnel de sophrologue, inscrit au RNCP, à l'Institut de Formation à la Sophrologie, à Paris. Je respecte le secret professionnel et je vous oriente vers un professionnel de santé si votre situation le demande. <a href={u('/a-propos/')}>Lire mon parcours</a>.</p>
+
+  <h2>Au cabinet, chez vous ou en visio</h2>
+  <p>Le cabinet se trouve au {infos.rue}, à {infos.ville}, à environ 12 minutes d'Albert et 20 minutes de Péronne et de Corbie. Je me déplace dans un rayon de 12 km. Plus loin, vers Roye, Bapaume ou Nesle, la visio évite la route. <a href={u('/zone-intervention/')}>Voir la zone d'intervention</a>.</p>
+
+  <p class="note">La sophrologie ne remplace pas la médecine ni une psychothérapie. Seul un médecin peut poser un diagnostic, prescrire ou modifier un traitement. En cas de trouble psychiatrique, demandez l'avis du médecin qui vous suit avant de commencer. En cas d'idées suicidaires, appelez le 3114, gratuit, jour et nuit.</p>
 </Page>

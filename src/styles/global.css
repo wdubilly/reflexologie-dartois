@@ -92,6 +92,7 @@ aside.cote{border-top:3px solid var(--laiton);padding-top:1.3rem;align-self:star
 .tarif{display:grid;grid-template-columns:1fr auto;gap:.2rem 1.5rem;padding:1.3rem 0;border-top:1px solid #d9b9bf}
 .tarif p{margin:0;color:var(--doux)}.tarif .prix{font:400 2rem/1 var(--titre);color:var(--prune);text-align:right}
 .tarif .btn{grid-column:1/-1;justify-self:start;margin-top:.7rem}
+.texte>.faq:not(:first-child){margin-top:3rem}
 .faq details{border-top:1px solid #d9b9bf;max-width:52rem}
 .faq summary{padding:1.05rem 2.5rem 1.05rem 0;font-size:1.15rem;font-weight:600;cursor:pointer;position:relative}
 .faq summary::after{content:'+';position:absolute;right:.4rem;top:.75rem;font:400 1.7rem/1 var(--titre);color:var(--prune)}

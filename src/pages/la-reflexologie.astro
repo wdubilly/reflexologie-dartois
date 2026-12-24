@@ -1,18 +1,71 @@
 ---
 import Page from '../layouts/Page.astro';
-import { u } from '../lib';
+import Pieds from '../components/Pieds.astro';
+import tarifs from '../data/tarifs.json';
+import { u, infos } from '../lib';
+const seances = tarifs.groupes.find((g) => g.nom === 'Réflexologie')?.seances ?? [];
+const questions: [string, string][] = [
+  ['Une séance de réflexologie plantaire fait-elle mal ?', "Non, le toucher doit rester confortable. Certaines zones peuvent être plus sensibles que d'autres : dites-le-moi et j'allège la pression."],
+  ['Quelle est la différence avec un massage des pieds ?', "Un massage des pieds travaille l'ensemble du pied pour détendre. En réflexologie, j'exerce des pressions précises, zone par zone, en suivant une carte des zones réflexes."],
+  ["J'ai les pieds chatouilleux, est-ce possible ?", "Oui. Une pression ferme et lente chatouille beaucoup moins qu'un effleurement. Nous pouvons aussi travailler les mains ou le visage."],
+  ['À quel rythme venir ?', "Je propose de commencer par trois séances, espacées d'environ un mois. Nous ajustons ensuite selon ce que vous ressentez. Une séance unique est aussi possible."],
+  ['La réflexologie est-elle remboursée ?', "La Sécurité sociale ne la rembourse pas. Certaines mutuelles participent dans le cadre des médecines douces : vérifiez les conditions de votre contrat."],
+  ['Un enfant peut-il venir ?', "Oui. La séance enfant dure 40 minutes et s'adapte à son âge. Elle peut inclure des exercices de sophrologie."],
+];
+const suite: [string, string][] = [['Réflexologie, tensions et douleurs : à quoi s’attendre ?', '/blog/reflexologie-tensions-et-douleurs/'], ['Comment se passe une première séance ?', '/blog/premiere-seance-de-reflexologie/'], ['Réflexologie à domicile', '/reflexologie-a-domicile/'], ['Offrir une séance', '/carte-cadeau/']];
 ---
-<Page suite={[["Réflexologie à domicile autour de Bray-sur-Somme", "/reflexologie-a-domicile/"], ["Tarifs des séances", "/tarifs/"], ["Offrir une séance", "/carte-cadeau/"], ["Zone d'intervention", "/zone-intervention/"]]} service nom="La réflexologie" title="Réflexologie plantaire à Bray-sur-Somme : séance et tarifs" description="Réflexologie plantaire, palmaire et crânio-faciale à Bray-sur-Somme. Déroulé d'une séance, durée, précautions et prix à partir de 35 €." h1="La réflexologie, une détente qui commence par les pieds" chapo="Une technique manuelle douce, pratiquée sur les pieds, les mains ou le visage.">
-  <h2>Le principe</h2>
-  <p>La réflexologie considère que certaines zones des pieds, des mains et du visage correspondent à d'autres parties du corps. Je travaille ces zones par pressions, à votre rythme, pour favoriser la détente.</p>
-  <h2>Les trois approches</h2>
-  <h3>Plantaire</h3><p>Le travail se fait sur la plante, les côtés et le dessus des pieds. C'est la forme la plus connue.</p>
-  <h3>Palmaire</h3><p>Les mêmes principes appliqués aux mains. Une bonne option si vous n'aimez pas que l'on touche vos pieds.</p>
-  <h3>Crânio-faciale</h3><p>Des pressions légères sur le visage et le crâne, pour relâcher les tensions de la journée.</p>
-  <h2>Le déroulé</h2>
-  <ol><li><strong>Échange.</strong> Vous me parlez de vos attentes, de votre stress et de votre santé.</li><li><strong>Soin.</strong> Vous êtes allongé, habillé, sur une table de massage.</li><li><strong>Retour.</strong> Vous me dites ce que vous avez ressenti.</li></ol>
+<Page service questions={questions} suite={suite} nom="La réflexologie" title="Réflexologie plantaire à Bray-sur-Somme : séance et tarifs" description="Réflexologie plantaire, palmaire et crânio-faciale à Bray-sur-Somme. Déroulé d'une séance, durée, précautions et prix à partir de 35 €." h1="La réflexologie plantaire, une détente qui commence par les pieds" chapo="Réflexologue à Bray-sur-Somme, je vous reçois entre Albert, Péronne, Corbie et Rosières-en-Santerre pour des séances sur les pieds, les mains ou le visage.">
+  <section slot="large" class="bande prune"><div class="dedans deux">
+    <div>
+      <h2>La carte des zones réflexes</h2>
+      <p style="margin-top:1.2rem">En réflexologie, chaque partie du pied est associée à une partie du corps. Les orteils correspondent à la tête, la voûte plantaire au ventre, le talon au bassin.</p>
+      <p>Cette carte guide mes gestes pendant la séance. Elle appartient à la tradition de la réflexologie : elle ne sert pas à poser un diagnostic.</p>
+    </div>
+    <Pieds />
+  </div></section>
+
+  <h2>Qu'est-ce que la réflexologie ?</h2>
+  <p>La réflexologie est une technique manuelle. Le réflexologue exerce des pressions avec les doigts, surtout le pouce, sur des zones réflexes des pieds, des mains ou du visage. Le but est de favoriser la détente et le bien-être.</p>
+  <p>La version moderne s'est développée aux États-Unis au début du XXe siècle, avec les travaux du médecin William Fitzgerald. Dans les années 1930, la kinésithérapeute Eunice Ingham a dressé la carte des pieds dont s'inspirent encore de nombreux praticiens.</p>
+
+  <h2>Pourquoi venir ?</h2>
+  <ul>
+    <li><strong>Relâcher la pression</strong> pendant une période de stress ou de surcharge mentale.</li>
+    <li><strong>Prendre un temps de repos</strong> quand la fatigue s'accumule.</li>
+    <li><strong>Détendre un corps noué,</strong> quand la nuque, les épaules ou le dos restent crispés.</li>
+    <li><strong>Préparer une soirée plus calme,</strong> si vous avez du mal à décrocher.</li>
+    <li><strong>Vous accorder une pause</strong> pendant un parcours de soins, avec l'accord de votre médecin.</li>
+  </ul>
+  <p>Les effets varient d'une personne à l'autre. Je ne vous promets pas un résultat : je vous propose un vrai moment pour vous.</p>
+
+  <h2>Les trois approches que je pratique</h2>
+  <h3>Réflexologie plantaire</h3>
+  <p>C'est la plus connue. Je travaille la plante, la voûte, le talon, les orteils et les bords du pied. Elle convient bien à une première découverte.</p>
+  <h3>Réflexologie palmaire</h3>
+  <p>Les mêmes principes s'appliquent à la paume et aux doigts. C'est une bonne option si vos pieds sont sensibles ou si vous n'aimez pas qu'on les touche.</p>
+  <h3>Réflexologie crânio-faciale</h3>
+  <p>Des pressions légères sur le visage et le crâne, là où l'on serre souvent sans s'en rendre compte : le front, les tempes, la mâchoire.</p>
+  <p>La séance personnalisée peut combiner plusieurs approches, selon vos attentes.</p>
+
+  <h2>Comment se déroule une séance ?</h2>
+  <ol>
+    <li><strong>Un échange.</strong> Vous me parlez de ce qui vous amène, de votre niveau de stress, de votre santé et de vos traitements.</li>
+    <li><strong>Le soin.</strong> Vous vous allongez sur une table de massage, habillé. J'adapte la pression à votre confort.</li>
+    <li><strong>Un retour.</strong> Vous décrivez vos sensations : chaleur, légèreté, fourmillements, envie de dormir, ou rien de particulier.</li>
+  </ol>
+  <p>Une fatigue peut apparaître pendant un ou deux jours. Si vous le pouvez, gardez une soirée tranquille après la séance.</p>
+
+  <h2>Durée et tarifs</h2>
+  {seances.map((s) => <div class="tarif"><div><h3 style="margin:0">{s.nom}, {s.duree}</h3><p>{s.detail}</p></div><div class="prix">{s.prix} €</div></div>)}
+
   <h2>Les précautions</h2>
-  <p>La réflexologie est déconseillée en cas de trouble circulatoire grave, comme une phlébite ou une thrombose. Si vous êtes enceinte, malade ou sous traitement, demandez l'avis de votre médecin et prévenez-moi.</p>
-  <p class="note">La réflexologie est une pratique de bien-être. Elle ne soigne pas une maladie et ne remplace ni diagnostic ni traitement.</p>
-  <p style="margin-top:1.5rem"><a href={u('/blog/premiere-seance-de-reflexologie/')}>Lire : comment se passe une première séance ?</a></p>
+  <p>La réflexologie est déconseillée en cas de phlébite, de thrombose ou d'autre trouble circulatoire grave. Reportez aussi la séance en cas de fièvre, ou de plaie, d'infection ou de blessure récente sur la zone à travailler.</p>
+  <p>Si vous êtes enceinte, si vous avez une maladie chronique ou un traitement en cours, demandez l'avis de votre médecin et prévenez-moi avant la séance.</p>
+  <p class="note">La réflexologie est une pratique de bien-être. Elle ne soigne pas une maladie et ne remplace ni diagnostic ni traitement. Une douleur nouvelle, intense ou qui dure demande d'abord un avis médical.</p>
+
+  <h2>Votre réflexologue</h2>
+  <p>Je me suis formée à la réflexologie plantaire et palmaire chez Normandie Réflexologie, puis à la réflexologie crânio-faciale au centre Elisabeth Breton, à Versailles. Je suis membre de la <a href="https://reflexologues.fr/listings/dartois-anaisabel/">Fédération Française des Réflexologues</a>. <a href={u('/a-propos/')}>Lire mon parcours</a>.</p>
+
+  <h2>Où prendre rendez-vous ?</h2>
+  <p>Le cabinet se trouve au {infos.rue}, à {infos.ville}, à environ 12 minutes d'Albert, 15 minutes de Rosières-en-Santerre et 20 minutes de Péronne et de Corbie. Je me déplace aussi <a href={u('/reflexologie-a-domicile/')}>à domicile</a>, dans un rayon de 12 km.</p>
 </Page>
