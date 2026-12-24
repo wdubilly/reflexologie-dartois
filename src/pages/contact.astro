@@ -4,7 +4,7 @@ import Trajets from '../components/Trajets.astro';
 import { infos, tel } from '../lib';
 const plan = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${infos.rue}, ${infos.codePostal} ${infos.ville}`);
 ---
-<Page nom="Contact" appel={false} title="Contact et rendez-vous | Réflexologue à Bray-sur-Somme" description="Prenez rendez-vous en ligne ou au 06 28 08 31 82. Cabinet au 9 rue du Castel, Bray-sur-Somme, à 12 min d'Albert et 20 min de Péronne." h1="Prendre rendez-vous" chapo="Réservez en ligne à tout moment, ou appelez-moi pour choisir la bonne séance.">
+<Page suite={[["Zone d'intervention : cabinet, domicile et visio", "/zone-intervention/"]]} nom="Contact" appel={false} title="Contact et rendez-vous | Réflexologue à Bray-sur-Somme" description="Prenez rendez-vous en ligne ou au 06 28 08 31 82. Cabinet au 9 rue du Castel, Bray-sur-Somme, à 12 min d'Albert et 20 min de Péronne." h1="Prendre rendez-vous" chapo="Réservez en ligne à tout moment, ou appelez-moi pour choisir la bonne séance.">
   <div class="actions" style="margin:0 0 2.5rem"><a class="btn" href={infos.reservation}>Choisir un créneau</a><a href={tel}>{infos.telephone}</a><a href={`mailto:${infos.email}`}>{infos.email}</a></div>
   <h2>Venir au cabinet</h2>
   <p>{infos.rue}, {infos.codePostal} {infos.ville}. <a href={plan}>Ouvrir l'itinéraire</a></p>

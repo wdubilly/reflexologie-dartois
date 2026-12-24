@@ -34,6 +34,7 @@ collections:
       - { name: title, label: Titre, widget: string, hint: "Environ 60 caractères, avec les mots que vos clients tapent dans Google." }
       - { name: description, label: Résumé pour Google, widget: text, hint: "Une ou deux phrases, 155 caractères au maximum." }
       - { name: date, label: Date de publication, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - { name: maj, label: Date de mise à jour, widget: datetime, format: YYYY-MM-DD, time_format: false, required: false, hint: "À remplir seulement après une vraie modification du contenu." }
       - { name: image, label: Image principale, widget: image, required: false }
       - { name: alt, label: Description de l'image, widget: string, required: false, hint: "Pour les personnes malvoyantes et Google." }
       - { name: brouillon, label: "Brouillon (non visible sur le site)", widget: boolean, default: true, required: false }
@@ -105,6 +106,7 @@ collections:
             fields:
               - { name: jour, label: Jours, widget: string }
               - { name: heures, label: Heures, widget: string }
+              - { name: schema, label: Horaires pour Google, widget: string, hint: "Exemple : Mo-Fr 09:00-18:00. Doit correspondre aux heures affichées." }
           - name: trajets
             label: Temps de trajet
             widget: list

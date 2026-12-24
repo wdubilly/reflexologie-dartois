@@ -1,0 +1,20 @@
+---
+import Page from '../layouts/Page.astro';
+import tarifs from '../data/tarifs.json';
+const domicile = tarifs.groupes.flatMap((g) => g.seances).find((s) => /domicile/i.test(s.nom));
+const questions: [string, string][] = [
+  ['Que dois-je préparer ?', "Un endroit calme et chauffé, avec un peu d'espace. Je vous précise le reste au moment de la réservation."],
+  ['Vous déplacez-vous à plus de 12 km ?', "Appelez-moi : nous regardons ensemble si le déplacement est possible."],
+  ['Peut-on offrir une séance à domicile ?', "Les bons cadeaux sont prévus pour le cabinet. Contactez-moi pour une séance à domicile."],
+];
+---
+<Page service parent={['La réflexologie', '/la-reflexologie/']} nom="Réflexologie à domicile" questions={questions} suite={[["Voir toute la zone d'intervention", '/zone-intervention/'], ['La réflexologie en détail', '/la-reflexologie/'], ['Tous les tarifs', '/tarifs/']]} title="Réflexologie à domicile : Bray-sur-Somme, Albert" description="Séance de réflexologie à domicile dans un rayon de 12 km autour de Bray-sur-Somme, Albert compris. Une heure de détente sans vous déplacer." h1="La réflexologie à domicile, sans prendre la route" chapo="Je viens chez vous dans un rayon de 12 km autour de Bray-sur-Somme, Albert compris.">
+  <h2>Pour qui ?</h2>
+  <ul><li>Vous avez du mal à vous déplacer.</li><li>Vous aidez un proche et ne pouvez pas vous absenter longtemps.</li><li>Vous préférez rester chez vous après la séance.</li></ul>
+  <h2>Comment ça se passe ?</h2>
+  <ol><li>Nous parlons de vos attentes, de votre état de santé et de vos traitements éventuels.</li><li>Vous vous installez confortablement, habillé. Je travaille les pieds, les mains ou le visage.</li><li>Nous échangeons sur vos sensations, puis vous vous reposez, sans trajet à faire.</li></ol>
+  {domicile && <><h2>Le tarif</h2><p>La séance personnalisée adulte dure {domicile.duree} et coûte {domicile.prix} €, déplacement compris.</p></>}
+  <h2>Où ?</h2>
+  <p>À Albert, Méaulte, Cappy, Suzanne, Proyart, Étinehem-Méricourt et dans les autres communes à moins de 12 km. Si vous n'êtes pas sûr d'être dans la zone, un appel suffit.</p>
+  <p class="note">La réflexologie est déconseillée en cas de phlébite, de thrombose ou d'autre trouble circulatoire grave. En cas de grossesse, de maladie ou de traitement, demandez l'avis de votre médecin. Elle ne remplace pas des soins infirmiers ou médicaux.</p>
+</Page>

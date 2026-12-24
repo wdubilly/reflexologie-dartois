@@ -26,6 +26,9 @@ jobs:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
           # Mettre la variable INDEXATION à "true" (Settings > Variables) le jour du passage sur le vrai domaine.
           PUBLIC_INDEXATION: ${{ vars.INDEXATION }}
+          # Code de validation Google Search Console (facultatif).
+          PUBLIC_GOOGLE_VERIFICATION: ${{ vars.GOOGLE_VERIFICATION }}
+      - run: npm run seo
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:

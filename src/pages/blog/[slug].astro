@@ -5,14 +5,14 @@ import Appel from '../../components/Appel.astro';
 import { u, dateFr, infos } from '../../lib';
 export async function getStaticPaths() {
   const articles = await getCollection('blog', (a) => !a.data.brouillon);
-  return articles.map((a) => ({ params: { slug: a.id }, props: { a } }));
+  return articles.map((a) => ({ params: { slug: a.id }, props: { a, autres: articles.filter((b) => b.id !== a.id).sort((x, y) => +y.data.date - +x.data.date).slice(0, 3) } }));
 }
-const { a } = Astro.props;
+const { a, autres } = Astro.props;
 const { Content } = await render(a);
 const abs = (p: string) => new URL(p, Astro.site).href;
-const auteur = { '@type': 'Person', name: infos.nom, url: abs(u('/a-propos/')) };
+const auteur = { '@type': 'Person', '@id': abs(u('/')) + '#ana-isabel-dartois', name: infos.nom, url: abs(u('/a-propos/')) };
 const schema = [
-  { '@type': 'BlogPosting', headline: a.data.title, description: a.data.description, datePublished: a.data.date.toISOString().slice(0, 10), author: auteur, publisher: { '@id': abs(u('/')) + '#cabinet' }, mainEntityOfPage: abs(Astro.url.pathname), image: abs(u(a.data.image || '/partage.png')) },
+  { '@type': 'BlogPosting', headline: a.data.title, description: a.data.description, datePublished: a.data.date.toISOString().slice(0, 10), dateModified: (a.data.maj ?? a.data.date).toISOString().slice(0, 10), author: auteur, publisher: { '@id': abs(u('/')) + '#cabinet' }, mainEntityOfPage: abs(Astro.url.pathname), image: abs(u(a.data.image || '/partage.png')) },
   { '@type': 'BreadcrumbList', itemListElement: [['Accueil', '/'], ['Blog', '/blog/'], [a.data.title, `/blog/${a.id}/`]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(u(p)) })) },
 ];
 ---
@@ -20,11 +20,13 @@ const schema = [
   <div class="bande tete rose"><div class="dedans" style="max-width:43rem">
     <nav class="fil" aria-label="Fil d'Ariane"><a href={u('/')}>Accueil</a> / <a href={u('/blog/')}>Blog</a></nav>
     <h1 style="font-size:clamp(2rem,4.4vw,3.1rem)">{a.data.title}</h1>
-    <p class="meta" style="margin:1.2rem 0 0">Par {infos.nom}, le {dateFr(a.data.date)}</p>
+    <p class="meta" style="margin:1.2rem 0 0">Par {infos.nom}, le {dateFr(a.data.date)}{a.data.maj && <>, mis à jour le {dateFr(a.data.maj)}</>}</p>
   </div></div>
   <article class="bande"><div class="texte lecture">
     {a.data.image && <img src={u(a.data.image)} alt={a.data.alt ?? ''} style="margin-bottom:2rem" />}
     <Content />
+    {autres.length > 0 && <><h2>À lire aussi</h2><ul>{autres.map((b) => <li><a href={u(`/blog/${b.id}/`)}>{b.data.title}</a></li>)}</ul></>}
+    <p style="margin-top:2rem"><a href={u('/la-reflexologie/')}>La réflexologie</a>, <a href={u('/la-sophrologie/')}>la sophrologie</a> et <a href={u('/tarifs/')}>les tarifs</a></p>
   </div></article>
   <Appel />
 </Base>

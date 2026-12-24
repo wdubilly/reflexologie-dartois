@@ -1,0 +1,21 @@
+---
+import Page from '../layouts/Page.astro';
+const questions: [string, string][] = [
+  ['La sophrologie remplace-t-elle un traitement pour dormir ?', "Non. Ne modifiez jamais un traitement sans l'avis de votre médecin. La sophrologie peut accompagner un suivi médical."],
+  ['Faut-il pratiquer tous les soirs ?', "Une pratique courte et régulière est plus utile. Nous choisissons ensemble un exercice qui s'intègre à votre soirée."],
+  ['Combien de séances prévoir ?', "Entre 6 et 10 en moyenne. Nous faisons le point régulièrement pour décider de la suite."],
+];
+---
+<Page service parent={['La sophrologie', '/la-sophrologie/']} nom="Sophrologie et sommeil" questions={questions} suite={[['Accompagnement des adultes', '/pour-adulte/'], ['Réflexologie ou sophrologie : laquelle choisir ?', '/blog/reflexologie-ou-sophrologie/'], ['Tarifs des séances', '/tarifs/']]} title="Sophrologie et sommeil près d'Albert et Péronne" description="Du mal à décrocher le soir ? La sophrologie propose des exercices pour préparer la nuit. Séances à Bray-sur-Somme, à domicile ou en visio." h1="Sophrologie : préparer sa nuit et décrocher le soir" chapo="Pour les personnes qui se couchent fatiguées, mais dont la tête continue de tourner.">
+  <h2>Pourquoi le soir est difficile</h2>
+  <p>Quand la journée a été chargée, le calme du coucher laisse remonter les pensées. On surveille l'heure, on s'inquiète de ne pas dormir, et la tension monte. La sophrologie propose de préparer ce moment plutôt que de lutter contre lui.</p>
+  <h2>Ce que nous travaillons</h2>
+  <ul><li><strong>Une transition</strong> entre la journée et la soirée.</li><li><strong>Le relâchement du corps,</strong> zone par zone.</li><li><strong>L'attention,</strong> ramenée vers le souffle quand les pensées s'emballent.</li><li><strong>Les réveils nocturnes,</strong> avec un exercice court à faire allongé.</li></ul>
+  <h2>Le déroulé</h2>
+  <p>La première séance dure jusqu'à 1 h 30. Nous parlons de vos soirées, de vos habitudes et de ce qui vous préoccupe. Les séances suivantes durent environ 1 h et vous repartez avec un enregistrement audio à écouter chez vous.</p>
+  <h2>Et la réflexologie ?</h2>
+  <p>Si vous cherchez d'abord un moment de détente, sans exercice à refaire, une séance de réflexologie peut mieux vous convenir. Les deux pratiques peuvent aussi se compléter.</p>
+  <h2>Quand voir un médecin d'abord</h2>
+  <p>Consultez si vos difficultés durent depuis plusieurs semaines, si vous somnolez dans la journée ou au volant, si l'on remarque des pauses dans votre respiration la nuit, ou si votre moral est très bas.</p>
+  <p class="note">La sophrologie est une pratique de bien-être. Elle ne diagnostique pas et ne soigne pas un trouble du sommeil.</p>
+</Page>

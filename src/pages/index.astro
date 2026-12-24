@@ -69,7 +69,7 @@ const publics = [
       <h2>Près d'Albert, Péronne, Corbie et Rosières-en-Santerre</h2>
       <p style="margin-top:1.2rem">Le cabinet se trouve au {infos.rue}, à {infos.ville}. Je me déplace aussi à domicile dans un rayon de 12 km.</p>
       <p>{infos.horaires.map((h) => <>{h.jour}, {h.heures}<br /></>)}</p>
-      <a href={u('/contact/')}>Venir au cabinet</a>
+      <p><a href={u('/contact/')}>Venir au cabinet</a><br /><a href={u('/zone-intervention/')}>Voir toute la zone d'intervention</a></p>
     </div>
     <div><h3>Temps de trajet en voiture</h3><Trajets /></div>
   </div></section>

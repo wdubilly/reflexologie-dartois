@@ -8,6 +8,7 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    maj: z.preprocess((v) => v || undefined, z.coerce.date().optional()),
     image: z.string().optional().nullable(),
     alt: z.string().optional().nullable(),
     brouillon: z.boolean().default(false),

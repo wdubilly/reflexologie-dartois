@@ -9,21 +9,50 @@
   "facebook": "https://www.facebook.com/reflexologiedartois",
   "instagram": "https://www.instagram.com/reflexologie_dartois/",
   "linkedin": "https://www.linkedin.com/in/ana-isabel-dartois/",
-  "portrait": "https://reflexologiedartois.fr/wp-content/uploads/2024/10/Design-sans-titre-29.png",
+  "portrait": "/images/ana-isabel-dartois-reflexologue-bray-sur-somme.webp",
   "nombreAvis": 134,
   "horaires": [
-    { "jour": "Lundi au vendredi", "heures": "9 h à 18 h" },
-    { "jour": "Samedi", "heures": "9 h à 12 h" }
+    {
+      "jour": "Lundi au vendredi",
+      "heures": "9 h à 18 h",
+      "schema": "Mo-Fr 09:00-18:00"
+    },
+    {
+      "jour": "Samedi",
+      "heures": "9 h à 12 h",
+      "schema": "Sa 09:00-12:00"
+    }
   ],
   "trajets": [
-    { "ville": "Albert", "minutes": 12 },
-    { "ville": "Rosières-en-Santerre", "minutes": 15 },
-    { "ville": "Corbie", "minutes": 20 },
-    { "ville": "Péronne", "minutes": 20 }
+    {
+      "ville": "Albert",
+      "minutes": 12
+    },
+    {
+      "ville": "Rosières-en-Santerre",
+      "minutes": 15
+    },
+    {
+      "ville": "Corbie",
+      "minutes": 20
+    },
+    {
+      "ville": "Péronne",
+      "minutes": 20
+    }
   ],
   "avis": [
-    { "nom": "Martine D.", "texte": "Bien très à l'écoute de mes attentes" },
-    { "nom": "Francine P.", "texte": "Bon accueil bonne écoute ! Un moment apprécié" },
-    { "nom": "Vanessa P.", "texte": "L’accompagnement a été vraiment personnalisé, avec des outils adaptés à mes besoins." }
+    {
+      "nom": "Martine D.",
+      "texte": "Bien très à l'écoute de mes attentes"
+    },
+    {
+      "nom": "Francine P.",
+      "texte": "Bon accueil bonne écoute ! Un moment apprécié"
+    },
+    {
+      "nom": "Vanessa P.",
+      "texte": "L’accompagnement a été vraiment personnalisé, avec des outils adaptés à mes besoins."
+    }
   ]
 }

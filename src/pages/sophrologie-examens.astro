@@ -1,0 +1,20 @@
+---
+import Page from '../layouts/Page.astro';
+const questions: [string, string][] = [
+  ['Quand commencer avant un examen ?', "Idéalement deux à trois mois avant, pour avoir le temps de pratiquer entre les séances. Si l'échéance est plus proche, une ou deux séances permettent déjà d'apprendre des exercices courts à refaire seul."],
+  ['Un parent doit-il être présent ?', "Le parent participe au début du premier rendez-vous avec un mineur. La suite de la séance se passe avec le jeune, dans un cadre confidentiel."],
+  ['Peut-on faire les séances en visio ?', "Oui. Il faut un endroit calme, une bonne connexion et un peu de place pour bouger."],
+];
+---
+<Page service parent={['La sophrologie', '/la-sophrologie/']} nom="Sophrologie et examens" questions={questions} suite={[['Trois exercices de respiration avant un examen', '/blog/respirer-avant-un-examen/'], ['Accompagnement des adolescents', '/pour-adolescent/'], ['Tarifs des séances', '/tarifs/']]} title="Sophrologie et examens : bac, brevet, permis (Somme)" description="Préparez brevet, bac, concours ou permis avec la sophrologie, au cabinet de Bray-sur-Somme près d'Albert et Péronne, ou en visio." h1="Sophrologie : se préparer sereinement à un examen" chapo="Brevet, bac, concours, permis ou entretien : apprenez à gérer la pression avant et pendant l'épreuve.">
+  <h2>Quand le stress prend la place</h2>
+  <p>Un peu de trac aide à se concentrer. Il devient gênant quand il coupe le sommeil, brouille la mémoire ou donne envie de tout abandonner. La sophrologie n'apprend pas le cours à votre place : elle vous entraîne à rester présent et à récupérer.</p>
+  <h2>Ce que nous travaillons</h2>
+  <ul><li><strong>La respiration,</strong> pour calmer l'agitation en quelques minutes.</li><li><strong>Le relâchement musculaire,</strong> pour la nuque, la mâchoire et les mains.</li><li><strong>La concentration,</strong> pour revenir au sujet quand l'esprit s'échappe.</li><li><strong>La projection,</strong> pour vivre l'épreuve en pensée avant le jour J.</li></ul>
+  <h2>Un exemple de préparation</h2>
+  <ol><li><strong>Première séance, jusqu'à 1 h 30.</strong> Nous faisons le point sur l'échéance et sur ce qui vous bloque.</li><li><strong>Séances suivantes, 1 h.</strong> Vous apprenez les exercices et choisissez ceux qui vous conviennent.</li><li><strong>Dernière séance avant l'épreuve.</strong> Nous répétons votre routine du jour J.</li></ol>
+  <p>Vous repartez à chaque fois avec un enregistrement audio. Quelques minutes de pratique régulière comptent plus qu'une longue séance isolée.</p>
+  <h2>Pour qui ?</h2>
+  <p>Collégiens, lycéens, étudiants et adultes en reconversion ou en formation. Les séances sont possibles au cabinet et en visio, ce qui évite un trajet en période de révisions.</p>
+  <p class="note">Si l'angoisse empêche de dormir, de manger ou d'aller en cours, parlez-en à un médecin. La sophrologie vient en complément. En cas d'idées suicidaires, le 3114 répond gratuitement, jour et nuit.</p>
+</Page>

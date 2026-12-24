@@ -6,7 +6,8 @@
     "prepare:cms": "node scripts/copier-cms.mjs",
     "dev": "npm run prepare:cms && astro dev",
     "build": "npm run prepare:cms && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "seo": "node scripts/verifier-seo.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

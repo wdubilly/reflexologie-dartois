@@ -2,7 +2,9 @@
 import '@fontsource/marcellus/400.css';
 import '@fontsource-variable/figtree';
 import '../styles/global.css';
+import marcellus from '@fontsource/marcellus/files/marcellus-latin-400-normal.woff2?url';
 import { u, tel, infos } from '../lib';
+import tarifs from '../data/tarifs.json';
 interface Props { title: string; description: string; schema?: object[]; type?: string; image?: string; noindex?: boolean }
 const { title, description, schema = [], type = 'website', image, noindex = false } = Astro.props;
 const ici = Astro.url.pathname;
@@ -13,11 +15,21 @@ const accueil = new URL(u('/'), Astro.site).href;
 const cabinet = {
   '@type': 'HealthAndBeautyBusiness', '@id': accueil + '#cabinet', name: 'Réflexologie Dartois', url: accueil,
   image: partage, telephone: '+33' + infos.telephone.replace(/\s/g, '').slice(1), email: infos.email, priceRange: '35 € à 70 €',
-  founder: { '@type': 'Person', name: infos.nom, jobTitle: 'Réflexologue et sophrologue' },
+  logo: new URL(u('/favicon.svg'), Astro.site).href,
+  founder: {
+    '@type': 'Person', '@id': accueil + '#ana-isabel-dartois', name: infos.nom, jobTitle: 'Réflexologue et sophrologue',
+    url: new URL(u('/a-propos/'), Astro.site).href, image: new URL(u(infos.portrait), Astro.site).href,
+    knowsAbout: ['Réflexologie plantaire', 'Réflexologie palmaire', 'Réflexologie crânio-faciale', 'Sophrologie'],
+    memberOf: { '@type': 'Organization', name: 'Fédération Française des Réflexologues', url: 'https://reflexologues.fr/' },
+    hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'Certificat professionnel de sophrologue inscrit au RNCP', recognizedBy: { '@type': 'Organization', name: 'Institut de Formation à la Sophrologie' } },
+    sameAs: [infos.linkedin, 'https://reflexologues.fr/listings/dartois-anaisabel/'],
+  },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Séances', itemListElement: tarifs.groupes.flatMap((g) => g.seances.map((s) => ({ '@type': 'Offer', price: s.prix, priceCurrency: 'EUR', itemOffered: { '@type': 'Service', name: `${g.nom} : ${s.nom} (${s.duree})`, description: s.detail } }))) },
+  potentialAction: { '@type': 'ReserveAction', target: infos.reservation },
   address: { '@type': 'PostalAddress', streetAddress: infos.rue, postalCode: infos.codePostal, addressLocality: infos.ville, addressCountry: 'FR' },
   areaServed: [infos.ville, ...infos.trajets.map((t) => t.ville)],
-  openingHours: ['Mo-Fr 09:00-18:00', 'Sa 09:00-12:00'],
-  sameAs: [infos.facebook, infos.instagram, infos.linkedin],
+  openingHours: infos.horaires.map((h) => h.schema),
+  sameAs: [infos.facebook, infos.instagram, 'https://www.resalib.fr/praticien/58496-reflexologie-dartois-reflexologue-bray-sur-somme', 'https://www.pagesjaunes.fr/pros/61111843'],
 };
 const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [cabinet, ...schema] }).replaceAll('<', '\\u003c');
 const publics = [['Adultes', '/pour-adulte/'], ['Adolescents', '/pour-adolescent/'], ['Enfants', '/pour-enfant/'], ['Entreprises', '/entreprises/']];
@@ -33,6 +45,8 @@ const cur = (l: string) => (ici === u(l) ? 'page' : undefined);
     <title>{title}</title>
     <meta name="description" content={description} />
     {!indexable && <meta name="robots" content="noindex" />}
+    {import.meta.env.PUBLIC_GOOGLE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_VERIFICATION} />}
+    <link rel="preload" href={marcellus} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonique} />
     <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
     <link rel="sitemap" href={u('/sitemap-index.xml')} />
@@ -77,6 +91,10 @@ const cur = (l: string) => (ici === u(l) ? 'page' : undefined);
           <p>La réflexologie et la sophrologie sont des pratiques de bien-être. Elles ne remplacent pas un avis médical.</p>
         </div>
         <ul>
+          <li><a href={u('/zone-intervention/')}>Zone d'intervention</a></li>
+          <li><a href={u('/reflexologie-a-domicile/')}>Réflexologie à domicile</a></li>
+          <li><a href={u('/sophrologie-examens/')}>Sophrologie et examens</a></li>
+          <li><a href={u('/sophrologie-sommeil/')}>Sophrologie et sommeil</a></li>
           <li><a href={u('/faq/')}>Questions fréquentes</a></li>
           <li><a href={u('/carte-cadeau/')}>Carte cadeau</a></li>
           <li><a href={infos.facebook}>Facebook</a></li>
