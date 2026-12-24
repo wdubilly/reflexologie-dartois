@@ -1,0 +1,48 @@
+---
+// Carte interactive des zones réflexes (dessin original).
+const zones = [
+  ['tete', 'Tête', 'Les orteils sont associés à la tête et à la nuque.'],
+  ['poitrine', 'Poitrine', "L'avant du pied est associé à la poitrine et aux épaules."],
+  ['ventre', 'Estomac', 'Le haut de la voûte est associé au plexus solaire et à l’estomac.'],
+  ['intestins', 'Intestins', 'Le creux de la voûte est associé aux intestins.'],
+  ['bassin', 'Bassin', 'Le talon est associé au bassin.'],
+  ['dos', 'Colonne', 'Le bord intérieur du pied suit la colonne vertébrale.'],
+];
+const sole = 'M182 165C186 215 152 255 149 310C147 360 170 400 168 445C166 490 140 512 110 512C78 512 56 488 54 448C52 390 30 340 20 280C10 225 4 185 22 158C40 132 80 120 120 116C155 113 179 130 182 165Z';
+const bandes = [['poitrine', 100, 102], ['ventre', 202, 70], ['intestins', 272, 110], ['bassin', 382, 140]] as const;
+const orteils = [[153, 72, 27, 38], [108, 76, 14, 24], [78, 88, 12.5, 21], [51, 104, 11.5, 18], [28, 126, 10.5, 16]];
+---
+<div class="carte">
+  <svg viewBox="0 20 400 505" role="img" aria-label="Dessin de deux plantes de pied divisées en zones réflexes">
+    <defs><clipPath id="sole"><path d={sole} /></clipPath></defs>
+    {[0, 1].map((i) => (
+      <g transform={i === 0 ? 'translate(400 0) scale(-1 1)' : undefined}>
+        <g data-z="tete">{orteils.map(([x, y, a, b]) => <ellipse class="z" cx={x} cy={y} rx={a} ry={b} />)}</g>
+        <g clip-path="url(#sole)">
+          {bandes.map(([z, y, h]) => <g data-z={z}><path class="z" d={`M-5 ${y + 14}Q95 ${y - 12} 205 ${y + 8}V${y + h + 30}H-5Z`} /></g>)}
+          <g data-z="dos"><path class="z" d="M196 128L160 134C166 215 130 255 126 310C124 360 146 400 144 445C143 470 136 490 124 520H200Z" /></g>
+        </g>
+        <path d={sole} fill="none" stroke="#4a1b2d" stroke-width="2.5" />
+      </g>
+    ))}
+  </svg>
+  <div class="choix" role="group" aria-label="Zones réflexes">
+    {zones.map(([id, nom, texte]) => <button type="button" data-zone={id} data-texte={texte} aria-pressed="false">{nom}</button>)}
+  </div>
+  <output>Touchez une zone pour voir à quelle partie du corps la réflexologie l'associe.</output>
+</div>
+<script>
+  const carte = document.querySelector('.carte')!;
+  const montrer = (id: string) => {
+    carte.querySelectorAll<HTMLElement>('[data-z]').forEach((g) => g.classList.toggle('actif', g.dataset.z === id));
+    carte.querySelectorAll<HTMLButtonElement>('[data-zone]').forEach((b) => {
+      const oui = b.dataset.zone === id;
+      b.setAttribute('aria-pressed', String(oui));
+      if (oui) carte.querySelector('output')!.textContent = b.dataset.texte!;
+    });
+  };
+  carte.addEventListener('click', (e) => {
+    const c = (e.target as Element).closest<HTMLElement>('[data-z],[data-zone]');
+    if (c) montrer(c.dataset.z ?? c.dataset.zone!);
+  });
+</script>

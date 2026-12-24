@@ -1,0 +1,103 @@
+---
+import '@fontsource/marcellus/400.css';
+import '@fontsource-variable/figtree';
+import '../styles/global.css';
+import { u, tel, infos } from '../lib';
+interface Props { title: string; description: string; schema?: object[]; type?: string; image?: string; noindex?: boolean }
+const { title, description, schema = [], type = 'website', image, noindex = false } = Astro.props;
+const ici = Astro.url.pathname;
+const canonique = new URL(ici, Astro.site).href;
+const partage = new URL(image ? u(image) : u('/partage.png'), Astro.site).href;
+const indexable = import.meta.env.PUBLIC_INDEXATION === 'true' && !noindex;
+const accueil = new URL(u('/'), Astro.site).href;
+const cabinet = {
+  '@type': 'HealthAndBeautyBusiness', '@id': accueil + '#cabinet', name: 'Réflexologie Dartois', url: accueil,
+  image: partage, telephone: '+33' + infos.telephone.replace(/\s/g, '').slice(1), email: infos.email, priceRange: '35 € à 70 €',
+  founder: { '@type': 'Person', name: infos.nom, jobTitle: 'Réflexologue et sophrologue' },
+  address: { '@type': 'PostalAddress', streetAddress: infos.rue, postalCode: infos.codePostal, addressLocality: infos.ville, addressCountry: 'FR' },
+  areaServed: [infos.ville, ...infos.trajets.map((t) => t.ville)],
+  openingHours: ['Mo-Fr 09:00-18:00', 'Sa 09:00-12:00'],
+  sameAs: [infos.facebook, infos.instagram, infos.linkedin],
+};
+const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [cabinet, ...schema] }).replaceAll('<', '\\u003c');
+const publics = [['Adultes', '/pour-adulte/'], ['Adolescents', '/pour-adolescent/'], ['Enfants', '/pour-enfant/'], ['Entreprises', '/entreprises/']];
+const methodes = [['La réflexologie', '/la-reflexologie/'], ['La sophrologie', '/la-sophrologie/']];
+const autres = [['Tarifs', '/tarifs/'], ['À propos', '/a-propos/'], ['Blog', '/blog/'], ['Contact', '/contact/']];
+const cur = (l: string) => (ici === u(l) ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!indexable && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonique} />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={u('/sitemap-index.xml')} />
+    <link rel="alternate" type="application/rss+xml" title="Blog Réflexologie Dartois" href={u('/rss.xml')} />
+    <meta name="theme-color" content="#4a1b2d" />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Réflexologie Dartois" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={partage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={jsonld} />
+  </head>
+  <body>
+    <a class="saut" href="#contenu">Aller au contenu</a>
+    <header class="site">
+      <div class="dedans">
+        <a class="marque" href={u('/')}>
+          <img src={u('/favicon.svg')} alt="" width="43" height="43" />
+          <span>{infos.nom}<small>Réflexologue et sophrologue</small></span>
+        </a>
+        <nav class="large" aria-label="Menu principal">
+          <details name="nav"><summary>Pour qui</summary><div>{publics.map(([n, l]) => <a href={u(l)} aria-current={cur(l)}>{n}</a>)}</div></details>
+          <details name="nav"><summary>Méthodes</summary><div>{methodes.map(([n, l]) => <a href={u(l)} aria-current={cur(l)}>{n}</a>)}</div></details>
+          {autres.map(([n, l]) => <a href={u(l)} aria-current={cur(l)}>{n}</a>)}
+          <a class="btn" style="color:#fff" href={infos.reservation}>Prendre rendez-vous</a>
+        </nav>
+        <details class="menu">
+          <summary>Menu</summary>
+          <div>{[...publics, ...methodes, ...autres, ['Questions fréquentes', '/faq/'], ['Carte cadeau', '/carte-cadeau/']].map(([n, l]) => <a href={u(l)} aria-current={cur(l)}>{n}</a>)}</div>
+        </details>
+      </div>
+    </header>
+    <main id="contenu"><slot /></main>
+    <footer class="site">
+      <div class="dedans">
+        <div>
+          <p><strong>{infos.nom} EI</strong><br />Réflexologue et sophrologue<br />{infos.rue}, {infos.codePostal} {infos.ville}</p>
+          <p><a href={tel}>{infos.telephone}</a><br /><a href={`mailto:${infos.email}`}>{infos.email}</a></p>
+          <p>La réflexologie et la sophrologie sont des pratiques de bien-être. Elles ne remplacent pas un avis médical.</p>
+        </div>
+        <ul>
+          <li><a href={u('/faq/')}>Questions fréquentes</a></li>
+          <li><a href={u('/carte-cadeau/')}>Carte cadeau</a></li>
+          <li><a href={infos.facebook}>Facebook</a></li>
+          <li><a href={infos.instagram}>Instagram</a></li>
+          <li><a href={infos.linkedin}>LinkedIn</a></li>
+        </ul>
+        <ul>
+          <li><a href={u('/mentions-legales/')}>Mentions légales</a></li>
+          <li><a href={u('/politique-de-confidentialite/')}>Confidentialité</a></li>
+          <li><a href="https://reflexologiedartois.fr/cgv/">Conditions de vente</a></li>
+          <li><a href="https://reflexologiedartois.fr/mediation-de-la-consommation/">Médiation de la consommation</a></li>
+        </ul>
+      </div>
+    </footer>
+    <div class="barre"><a href={tel}>Appeler</a><a href={infos.reservation}>Prendre rendez-vous</a></div>
+    <script>
+      // Ferme les menus au clic extérieur ou avec Échap.
+      const menus = document.querySelectorAll<HTMLDetailsElement>('header details');
+      const fermer = (cible?: Node) => menus.forEach((m) => { if (!cible || !m.contains(cible)) m.open = false; });
+      addEventListener('click', (e) => fermer(e.target as Node));
+      addEventListener('keydown', (e) => e.key === 'Escape' && fermer());
+    </script>
+  </body>
+</html>

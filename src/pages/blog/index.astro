@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { u, dateFr } from '../../lib';
+const articles = (await getCollection('blog', (a) => !a.data.brouillon)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Page nom="Blog" title="Blog réflexologie et sophrologie | Ana Isabel Dartois" description="Conseils simples, exercices de respiration et repères pour mieux comprendre la réflexologie et la sophrologie." h1="Le blog" chapo="Des exercices et des repères pour prendre soin de vous entre deux séances.">
+  <div slot="large" class="bande"><div class="dedans">
+    {articles.length === 0 && <p>Le premier article arrive bientôt.</p>}
+    <ul class="articles" style="margin:0">{articles.map((a) => <li>{a.data.image && <img src={u(a.data.image)} alt={a.data.alt ?? ''} loading="lazy" />}<time datetime={a.data.date.toISOString().slice(0, 10)}>{dateFr(a.data.date)}</time><h2><a href={u(`/blog/${a.id}/`)}>{a.data.title}</a></h2><p>{a.data.description}</p></li>)}</ul>
+  </div></div>
+</Page>

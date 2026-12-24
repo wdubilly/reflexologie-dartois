@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Appel from '../../components/Appel.astro';
+import { u, dateFr, infos } from '../../lib';
+export async function getStaticPaths() {
+  const articles = await getCollection('blog', (a) => !a.data.brouillon);
+  return articles.map((a) => ({ params: { slug: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const { Content } = await render(a);
+const abs = (p: string) => new URL(p, Astro.site).href;
+const auteur = { '@type': 'Person', name: infos.nom, url: abs(u('/a-propos/')) };
+const schema = [
+  { '@type': 'BlogPosting', headline: a.data.title, description: a.data.description, datePublished: a.data.date.toISOString().slice(0, 10), author: auteur, publisher: { '@id': abs(u('/')) + '#cabinet' }, mainEntityOfPage: abs(Astro.url.pathname), image: abs(u(a.data.image || '/partage.png')) },
+  { '@type': 'BreadcrumbList', itemListElement: [['Accueil', '/'], ['Blog', '/blog/'], [a.data.title, `/blog/${a.id}/`]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(u(p)) })) },
+];
+---
+<Base title={a.data.title} description={a.data.description} type="article" image={a.data.image || undefined} schema={schema}>
+  <div class="bande tete rose"><div class="dedans" style="max-width:43rem">
+    <nav class="fil" aria-label="Fil d'Ariane"><a href={u('/')}>Accueil</a> / <a href={u('/blog/')}>Blog</a></nav>
+    <h1 style="font-size:clamp(2rem,4.4vw,3.1rem)">{a.data.title}</h1>
+    <p class="meta" style="margin:1.2rem 0 0">Par {infos.nom}, le {dateFr(a.data.date)}</p>
+  </div></div>
+  <article class="bande"><div class="texte lecture">
+    {a.data.image && <img src={u(a.data.image)} alt={a.data.alt ?? ''} style="margin-bottom:2rem" />}
+    <Content />
+  </div></article>
+  <Appel />
+</Base>

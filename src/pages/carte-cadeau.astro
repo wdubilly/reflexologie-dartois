@@ -1,0 +1,10 @@
+---
+import Page from '../layouts/Page.astro';
+import tarifs from '../data/tarifs.json';
+---
+<Page nom="Carte cadeau" appel={false} title="Bon cadeau bien-être à Bray-sur-Somme | Réflexologie Dartois" description="Offrez une séance de réflexologie ou de sophrologie dès 35 €. Paiement en ligne, bon à imprimer reçu par e-mail, valable un an au cabinet." h1="Offrez un moment de calme" chapo="Un bon à imprimer, valable un an au cabinet de Bray-sur-Somme.">
+  <h2>Choisissez la séance</h2>
+  {tarifs.cadeaux.map((s) => <div class="tarif"><div><h3 style="margin:0">{s.nom}, {s.duree}</h3><p>{s.detail}</p></div><div class="prix">{s.prix} €</div><a class="btn" href={s.lien}>Offrir cette séance</a></div>)}
+  <h2>Comment ça marche ?</h2>
+  <ol><li>Choisissez une séance et payez en ligne avec Stripe.</li><li>Recevez le bon par e-mail sous 3 jours ouvrés. Pensez à vérifier vos indésirables.</li><li>Imprimez-le et offrez-le. La personne prend ensuite rendez-vous avec moi.</li></ol>
+</Page>

@@ -1,0 +1,9 @@
+---
+import { infos, tel } from '../lib';
+const { titre = 'Prenez un temps pour vous', texte = 'Choisissez votre créneau en ligne, ou appelez-moi si vous hésitez sur la méthode.' } = Astro.props;
+---
+<section class="bande prune appel"><div class="dedans">
+  <h2>{titre}</h2>
+  <p class="chapo" style="margin-top:1rem">{texte}</p>
+  <div class="actions"><a class="btn" href={infos.reservation}>Prendre rendez-vous</a><a href={tel}>{infos.telephone}</a></div>
+</div></section>

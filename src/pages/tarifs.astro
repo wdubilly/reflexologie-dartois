@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro';
+import tarifs from '../data/tarifs.json';
+import { u } from '../lib';
+---
+<Page nom="Tarifs" title="Tarifs réflexologie et sophrologie à Bray-sur-Somme" description="Réflexologie dès 35 €, séance enfant à 45 €, sophrologie dès 60 €. Tous les tarifs du cabinet de Bray-sur-Somme, déplacement à domicile compris." h1="Les tarifs, en clair" chapo="Prix toutes taxes comprises, au cabinet sauf mention contraire.">
+  {tarifs.groupes.map((g) => <><h2>{g.nom}</h2>{g.seances.map((s) => <div class="tarif"><div><h3 style="margin:0">{s.nom}, {s.duree}</h3><p>{s.detail}</p></div><div class="prix">{s.prix} €</div></div>)}</>)}
+  <h2>Mutuelles</h2>
+  <p>La Sécurité sociale ne rembourse pas ces séances. Certaines mutuelles participent : cherchez la rubrique « médecines douces » de votre contrat.</p>
+  <h2>Offrir ou organiser</h2>
+  <p>Vous pouvez <a href={u('/carte-cadeau/')}>offrir une séance</a> ou <a href={u('/entreprises/')}>demander un devis pour votre entreprise</a>.</p>
+</Page>

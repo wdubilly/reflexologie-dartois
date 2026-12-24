@@ -1,0 +1,14 @@
+---
+import Page from '../layouts/Page.astro';
+import { u, infos } from '../lib';
+---
+<Page nom="À propos" title="Ana Isabel Dartois, réflexologue et sophrologue dans la Somme" description="De la chimie à l'accompagnement du stress : le parcours et les formations d'Ana Isabel Dartois, réflexologue et sophrologue à Bray-sur-Somme." h1="De la chimie au bien-être" chapo="Je suis Ana Isabel Dartois, réflexologue et sophrologue à Bray-sur-Somme.">
+  <img src={u(infos.portrait)} alt="Ana Isabel Dartois pendant une séance de réflexologie plantaire dans son cabinet" width="787" height="796" style="max-width:min(100%,30rem);margin-bottom:2.5rem" />
+  <h2>Mon parcours</h2>
+  <p>Enfant, je voulais devenir vétérinaire. J'ai finalement étudié la biochimie, puis travaillé plus de seize ans dans l'industrie chimique.</p>
+  <p>Avec le temps, le stress et l'anxiété se sont installés. Mon sommeil, ma digestion et mon corps en ont souffert. J'ai cherché d'autres façons de prendre soin de moi, et j'ai découvert la réflexologie et la sophrologie. J'ai alors changé de métier.</p>
+  <h2>Mes formations</h2>
+  <ul><li>Réflexologie plantaire et palmaire, chez Normandie Réflexologie</li><li>Réflexologie crânio-faciale, au centre Elisabeth Breton à Versailles</li><li>Certificat professionnel de sophrologue inscrit au RNCP, Institut de Formation à la Sophrologie, Paris</li></ul>
+  <h2>Mes engagements</h2>
+  <p>Je suis membre de la <a href="https://reflexologues.fr/listings/dartois-anaisabel/">Fédération Française des Réflexologues</a>. Je respecte le secret professionnel, je ne pose aucun diagnostic et je vous oriente vers un professionnel de santé quand la situation le demande.</p>
+</Page>

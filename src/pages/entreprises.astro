@@ -1,0 +1,15 @@
+---
+import Page from '../layouts/Page.astro';
+import { infos } from '../lib';
+---
+<Page service nom="Entreprises" title="Réflexologie et sophrologie en entreprise dans la Somme" description="Séances individuelles et ateliers de gestion du stress pour vos équipes, sur site ou en ligne, autour d'Albert, Péronne et Corbie. Devis sur mesure." h1="Offrir une vraie pause à vos équipes" chapo="Séances individuelles ou ateliers collectifs, ponctuels ou réguliers, construits avec vous.">
+  <h2>Séances de réflexologie</h2>
+  <p>En individuel, sur votre site, de 30 minutes à 1 heure. Chaque salarié s'accorde un moment de détente.</p>
+  <h2>Séances de sophrologie</h2>
+  <p>En individuel ou en groupe, sur site ou en ligne. Les thèmes possibles : gestion du stress, confiance, accompagnement du changement.</p>
+  <h2>Ateliers sur mesure</h2>
+  <p>D'une heure à une demi-journée, autour d'un thème choisi avec vous : travail sur écran, tensions physiques, stress ou sommeil. Les participants repartent avec des gestes simples à refaire seuls.</p>
+  <h2>Ce qu'il faut prévoir</h2>
+  <p>Un espace calme suffit. Je vous envoie un devis après un échange sur vos besoins, votre effectif et vos horaires.</p>
+  <p><a class="btn" href={`mailto:${infos.email}?subject=Demande%20de%20devis%20entreprise`}>Demander un devis</a></p>
+</Page>

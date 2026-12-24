@@ -1,0 +1,29 @@
+{
+  "nom": "Ana Isabel Dartois",
+  "telephone": "06 28 08 31 82",
+  "email": "reflexologiedartois@gmail.com",
+  "rue": "9 rue du Castel",
+  "codePostal": "80340",
+  "ville": "Bray-sur-Somme",
+  "reservation": "https://koalendar.com/u/mCL0atwC5va4WEgxRjv12jHtwKj1",
+  "facebook": "https://www.facebook.com/reflexologiedartois",
+  "instagram": "https://www.instagram.com/reflexologie_dartois/",
+  "linkedin": "https://www.linkedin.com/in/ana-isabel-dartois/",
+  "portrait": "https://reflexologiedartois.fr/wp-content/uploads/2024/10/Design-sans-titre-29.png",
+  "nombreAvis": 134,
+  "horaires": [
+    { "jour": "Lundi au vendredi", "heures": "9 h à 18 h" },
+    { "jour": "Samedi", "heures": "9 h à 12 h" }
+  ],
+  "trajets": [
+    { "ville": "Albert", "minutes": 12 },
+    { "ville": "Rosières-en-Santerre", "minutes": 15 },
+    { "ville": "Corbie", "minutes": 20 },
+    { "ville": "Péronne", "minutes": 20 }
+  ],
+  "avis": [
+    { "nom": "Martine D.", "texte": "Bien très à l'écoute de mes attentes" },
+    { "nom": "Francine P.", "texte": "Bon accueil bonne écoute ! Un moment apprécié" },
+    { "nom": "Vanessa P.", "texte": "L’accompagnement a été vraiment personnalisé, avec des outils adaptés à mes besoins." }
+  ]
+}

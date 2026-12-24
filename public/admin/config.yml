@@ -1,0 +1,119 @@
+backend:
+  name: github
+  repo: wdubilly/reflexologie-dartois
+  branch: main
+  skip_ci: false
+
+media_folder: public/images/blog
+public_folder: /images/blog
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 10000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+
+collections:
+  - name: blog
+    label: Articles du blog
+    label_singular: Article
+    folder: src/content/blog
+    create: true
+    slug: '{{slug}}'
+    sortable_fields: [date, title]
+    summary: '{{title}}'
+    fields:
+      - { name: title, label: Titre, widget: string, hint: "Environ 60 caractères, avec les mots que vos clients tapent dans Google." }
+      - { name: description, label: Résumé pour Google, widget: text, hint: "Une ou deux phrases, 155 caractères au maximum." }
+      - { name: date, label: Date de publication, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - { name: image, label: Image principale, widget: image, required: false }
+      - { name: alt, label: Description de l'image, widget: string, required: false, hint: "Pour les personnes malvoyantes et Google." }
+      - { name: brouillon, label: "Brouillon (non visible sur le site)", widget: boolean, default: true, required: false }
+      - { name: body, label: Texte, widget: markdown }
+
+  - name: reglages
+    label: Contenus du site
+    files:
+      - name: tarifs
+        label: Tarifs et bons cadeaux
+        file: src/data/tarifs.json
+        fields:
+          - name: groupes
+            label: Tarifs
+            widget: list
+            summary: '{{nom}}'
+            fields:
+              - { name: nom, label: Méthode, widget: string }
+              - name: seances
+                label: Séances
+                widget: list
+                summary: '{{nom}} : {{prix}} €'
+                fields:
+                  - { name: nom, label: Nom, widget: string }
+                  - { name: duree, label: Durée, widget: string }
+                  - { name: prix, label: Prix en euros, widget: number }
+                  - { name: detail, label: Détail, widget: string }
+          - name: cadeaux
+            label: Bons cadeaux
+            widget: list
+            summary: '{{nom}} : {{prix}} €'
+            fields:
+              - { name: nom, label: Nom, widget: string }
+              - { name: duree, label: Durée, widget: string }
+              - { name: prix, label: Prix en euros, widget: number }
+              - { name: detail, label: Détail, widget: string }
+              - { name: lien, label: Lien de paiement Stripe, widget: string }
+      - name: faq
+        label: Questions fréquentes
+        file: src/data/faq.json
+        fields:
+          - name: questions
+            label: Questions
+            widget: list
+            summary: '{{question}}'
+            fields:
+              - { name: theme, label: Thème, widget: select, options: [Réflexologie, Sophrologie, Pratique] }
+              - { name: question, label: Question, widget: string }
+              - { name: reponse, label: Réponse, widget: text }
+      - name: infos
+        label: Coordonnées, horaires et avis
+        file: src/data/infos.json
+        fields:
+          - { name: nom, label: Nom, widget: string }
+          - { name: telephone, label: Téléphone, widget: string }
+          - { name: email, label: E-mail, widget: string }
+          - { name: rue, label: Rue, widget: string }
+          - { name: codePostal, label: Code postal, widget: string }
+          - { name: ville, label: Ville, widget: string }
+          - { name: reservation, label: Lien de réservation, widget: string }
+          - { name: facebook, label: Facebook, widget: string }
+          - { name: instagram, label: Instagram, widget: string }
+          - { name: linkedin, label: LinkedIn, widget: string }
+          - { name: portrait, label: Portrait, widget: image }
+          - { name: nombreAvis, label: Nombre d'avis Google, widget: number }
+          - name: horaires
+            label: Horaires
+            widget: list
+            fields:
+              - { name: jour, label: Jours, widget: string }
+              - { name: heures, label: Heures, widget: string }
+          - name: trajets
+            label: Temps de trajet
+            widget: list
+            fields:
+              - { name: ville, label: Ville, widget: string }
+              - { name: minutes, label: Minutes, widget: number }
+          - name: avis
+            label: Avis affichés
+            widget: list
+            fields:
+              - { name: nom, label: Prénom et initiale, widget: string }
+              - { name: texte, label: Avis, widget: text }

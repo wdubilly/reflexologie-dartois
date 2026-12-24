@@ -1,0 +1,5 @@
+---
+import { infos } from '../lib';
+const max = Math.max(...infos.trajets.map((t) => t.minutes));
+---
+<ul class="trajets">{infos.trajets.map((t) => <li><span>{t.ville}</span><i style={`width:${(t.minutes / max) * 100}%`}></i><b>{t.minutes} min</b></li>)}</ul>

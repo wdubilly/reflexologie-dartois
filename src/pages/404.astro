@@ -1,0 +1,7 @@
+---
+import Page from '../layouts/Page.astro';
+import { u } from '../lib';
+---
+<Page noindex nom="Page introuvable" title="Page introuvable | Réflexologie Dartois" description="Cette page n'existe pas." h1="Cette page n'existe pas" chapo="L'adresse a peut-être changé.">
+  <p>Reprenez depuis <a href={u('/')}>l'accueil</a>, les <a href={u('/tarifs/')}>tarifs</a> ou la page <a href={u('/contact/')}>contact</a>.</p>
+</Page>

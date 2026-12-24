@@ -1,0 +1,9 @@
+---
+import Page from '../layouts/Page.astro';
+import faq from '../data/faq.json';
+const themes = [...new Set(faq.questions.map((q) => q.theme))];
+const schema = [{ '@type': 'FAQPage', mainEntity: faq.questions.map((q) => ({ '@type': 'Question', name: q.question, acceptedAnswer: { '@type': 'Answer', text: q.reponse } })) }];
+---
+<Page nom="Questions fréquentes" schema={schema} title="Questions fréquentes : réflexologie et sophrologie" description="Contre-indications, nombre de séances, remboursement, grossesse, âge minimum : les réponses à vos questions sur la réflexologie et la sophrologie." h1="Vos questions, mes réponses">
+  <div class="faq">{themes.map((t) => <><h2>{t}</h2>{faq.questions.filter((q) => q.theme === t).map((q) => <details><summary>{q.question}</summary><p>{q.reponse}</p></details>)}</>)}</div>
+</Page>

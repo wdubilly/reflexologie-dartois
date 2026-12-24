@@ -1,0 +1,20 @@
+{
+  "groupes": [
+    { "nom": "Réflexologie", "seances": [
+      { "nom": "Séance adulte personnalisée", "duree": "1 h", "prix": 60, "detail": "Pieds, mains ou zone crânio-faciale, selon vos attentes." },
+      { "nom": "Séance adulte à domicile", "duree": "1 h", "prix": 70, "detail": "Séance personnalisée, à moins de 12 km de Bray-sur-Somme, Albert compris." },
+      { "nom": "Séance adulte détente", "duree": "30 min", "prix": 35, "detail": "Pour découvrir la réflexologie en douceur." },
+      { "nom": "Séance enfant, moins de 16 ans", "duree": "40 min", "prix": 45, "detail": "Peut inclure des exercices de sophrologie autour des émotions." }
+    ] },
+    { "nom": "Sophrologie", "seances": [
+      { "nom": "Première séance d'accompagnement", "duree": "1 h 30", "prix": 70, "detail": "Échange approfondi, choix de l'objectif et premiers exercices." },
+      { "nom": "Séances suivantes", "duree": "1 h", "prix": 60, "detail": "Point sur votre progression, pratique et partage des ressentis." },
+      { "nom": "Pause détente", "duree": "1 h", "prix": 60, "detail": "Une séance ponctuelle, sans engagement." }
+    ] }
+  ],
+  "cadeaux": [
+    { "nom": "Réflexologie personnalisée", "duree": "1 h", "prix": 60, "detail": "Un soin adapté aux attentes de la personne.", "lien": "https://buy.stripe.com/aEUdUM2Bte5A2v6eUY" },
+    { "nom": "Réflexologie détente", "duree": "30 min", "prix": 35, "detail": "Une initiation tout en douceur.", "lien": "https://buy.stripe.com/aEUg2U5NF3qW9Xy7st" },
+    { "nom": "Sophrologie détente", "duree": "1 h", "prix": 60, "detail": "Une première découverte de la sophrologie.", "lien": "https://buy.stripe.com/8wMaIAb7Z6D81r2dQW" }
+  ]
+}

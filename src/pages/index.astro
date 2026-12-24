@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Pieds from '../components/Pieds.astro';
+import Appel from '../components/Appel.astro';
+import Trajets from '../components/Trajets.astro';
+import { u, tel, infos, dateFr } from '../lib';
+const articles = (await getCollection('blog', (a) => !a.data.brouillon)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const publics = [
+  ['Adultes', '/pour-adulte/', 'Stress, sommeil agité, tensions, surcharge mentale : retrouvez un moment où tout ralentit.'],
+  ['Adolescents', '/pour-adolescent/', 'Examens, émotions qui débordent, manque de confiance : des outils simples, dans un cadre confidentiel.'],
+  ['Enfants', '/pour-enfant/', 'Peurs, agitation, coucher difficile : des séances courtes, faites d’histoires et de jeux.'],
+  ['Entreprises', '/entreprises/', 'Séances individuelles et ateliers collectifs pour mieux vivre le stress au travail.'],
+];
+---
+<Base title="Réflexologue et sophrologue à Bray-sur-Somme | Ana Isabel Dartois" description="Réflexologie et sophrologie pour adultes, adolescents et enfants à Bray-sur-Somme, entre Albert et Péronne. Séances dès 35 €, rendez-vous en ligne.">
+  <section class="bande prune heros"><div class="dedans deux">
+    <div>
+      <h1>Réflexologie et sophrologie à Bray-sur-Somme</h1>
+      <p class="chapo">Je suis Ana Isabel Dartois. Par le toucher ou par la voix, je vous aide à relâcher la pression et à vous sentir mieux, un peu plus chaque jour.</p>
+      <div class="actions"><a class="btn" href={infos.reservation}>Prendre rendez-vous</a><a href={tel}>{infos.telephone}</a></div>
+    </div>
+    <Pieds />
+  </div></section>
+
+  <section class="bande"><div class="dedans">
+    <h2>Pour qui ?</h2>
+    <ul class="publics">{publics.map(([n, l, t]) => <li><a href={u(l)}><strong>{n}</strong><span>{t}</span></a></li>)}</ul>
+  </div></section>
+
+  <div class="methodes">
+    <section class="rose">
+      <h2>La réflexologie, par le toucher</h2>
+      <p>Vous êtes allongé, habillé. J'exerce des pressions douces et précises sur les pieds, les mains ou le visage.</p>
+      <dl class="faits"><dt>Votre rôle</dt><dd>vous laisser aller</dd><dt>Durée</dt><dd>30 min ou 1 h</dd><dt>Rythme</dt><dd>environ une séance par mois</dd><dt>Où</dt><dd>au cabinet ou à domicile</dd></dl>
+      <a href={u('/la-reflexologie/')}>Découvrir la réflexologie</a>
+    </section>
+    <section style="background:#e6cfae">
+      <h2>La sophrologie, par la voix</h2>
+      <p>Je vous guide dans des exercices de respiration, de relâchement musculaire et de visualisation, sans contact.</p>
+      <dl class="faits"><dt>Votre rôle</dt><dd>pratiquer, puis refaire chez vous</dd><dt>Durée</dt><dd>1 h, et 1 h 30 la première fois</dd><dt>Rythme</dt><dd>6 à 10 séances en moyenne</dd><dt>Où</dt><dd>au cabinet, à domicile ou en visio</dd></dl>
+      <a href={u('/la-sophrologie/')}>Découvrir la sophrologie</a>
+    </section>
+  </div>
+
+  <section class="bande"><div class="dedans deux portrait">
+    <img src={u(infos.portrait)} alt="Ana Isabel Dartois pendant une séance de réflexologie plantaire dans son cabinet" width="787" height="796" loading="lazy" />
+    <div>
+      <h2>Le stress, je l'ai connu avant de l'accompagner</h2>
+      <p style="margin-top:1.2rem">J'ai travaillé plus de seize ans dans l'industrie chimique. Le stress a fini par peser sur mon sommeil et ma digestion. La réflexologie et la sophrologie m'ont aidée, et j'en ai fait mon métier.</p>
+      <p>Je suis membre de la Fédération Française des Réflexologues et titulaire d'un certificat professionnel de sophrologue inscrit au RNCP.</p>
+      <a href={u('/a-propos/')}>Lire mon parcours</a>
+    </div>
+  </div></section>
+
+  <section class="bande prune"><div class="dedans">
+    <h2>{infos.nombreAvis} avis sur Google</h2>
+    <ul class="avis">{infos.avis.map((a) => <li><blockquote>« {a.texte} »<cite>{a.nom}</cite></blockquote></li>)}</ul>
+  </div></section>
+
+  <section class="bande"><div class="dedans">
+    <h2>Derniers articles</h2>
+    <ul class="articles">{articles.map((a) => <li><time datetime={a.data.date.toISOString().slice(0, 10)}>{dateFr(a.data.date)}</time><h3><a href={u(`/blog/${a.id}/`)}>{a.data.title}</a></h3><p>{a.data.description}</p></li>)}</ul>
+    <p style="margin-top:1.8rem"><a href={u('/blog/')}>Voir tous les articles</a></p>
+  </div></section>
+
+  <section class="bande rose"><div class="dedans deux">
+    <div>
+      <h2>Près d'Albert, Péronne, Corbie et Rosières-en-Santerre</h2>
+      <p style="margin-top:1.2rem">Le cabinet se trouve au {infos.rue}, à {infos.ville}. Je me déplace aussi à domicile dans un rayon de 12 km.</p>
+      <p>{infos.horaires.map((h) => <>{h.jour}, {h.heures}<br /></>)}</p>
+      <a href={u('/contact/')}>Venir au cabinet</a>
+    </div>
+    <div><h3>Temps de trajet en voiture</h3><Trajets /></div>
+  </div></section>
+  <Appel />
+</Base>

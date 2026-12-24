@@ -1,0 +1,15 @@
+{
+  "questions": [
+    { "theme": "Réflexologie", "question": "Qu'est-ce que la réflexologie ?", "reponse": "Une technique manuelle douce. J'exerce des pressions sur des zones dites réflexes des pieds, des mains ou du visage pour favoriser la détente. Elle vient en complément d'un suivi médical, jamais à sa place." },
+    { "theme": "Réflexologie", "question": "Où vous êtes-vous formée à la réflexologie ?", "reponse": "Chez Normandie Réflexologie pour la réflexologie plantaire et palmaire, puis au centre Elisabeth Breton à Versailles pour la réflexologie crânio-faciale." },
+    { "theme": "Réflexologie", "question": "Y a-t-il des contre-indications ?", "reponse": "Oui, notamment les troubles circulatoires graves comme une thrombose ou une phlébite. Signalez-moi tout problème de santé ou traitement avant la séance et demandez l'avis de votre médecin en cas de doute." },
+    { "theme": "Réflexologie", "question": "Puis-je venir si je suis enceinte ?", "reponse": "J'accompagne les femmes enceintes. Parlez-en d'abord à votre médecin ou à votre sage-femme et précisez-le lors de la prise de rendez-vous." },
+    { "theme": "Réflexologie", "question": "Combien de séances prévoir ?", "reponse": "Je conseille de commencer par trois séances espacées d'environ un mois. Nous ajustons ensuite selon vos besoins." },
+    { "theme": "Sophrologie", "question": "Qu'est-ce que la sophrologie ?", "reponse": "Une pratique guidée par la voix, sans contact. Elle associe respiration, relâchement musculaire et visualisation. Vous refaites les exercices chez vous grâce à un enregistrement audio." },
+    { "theme": "Sophrologie", "question": "Où vous êtes-vous formée à la sophrologie ?", "reponse": "À l'Institut de Formation à la Sophrologie, à Paris, où j'ai obtenu le certificat professionnel de sophrologue inscrit au RNCP." },
+    { "theme": "Sophrologie", "question": "À partir de quel âge ?", "reponse": "Vers 6 ans, dès que l'enfant sait exprimer ce qu'il ressent. Les séances prennent alors la forme d'histoires et de jeux." },
+    { "theme": "Sophrologie", "question": "Combien de séances prévoir ?", "reponse": "Entre 6 et 10 en moyenne, selon votre objectif et votre pratique entre les séances." },
+    { "theme": "Pratique", "question": "Puis-je consulter à la place d'un médecin ?", "reponse": "Non. Je ne pose aucun diagnostic et je ne modifie aucun traitement. En cas de symptôme nouveau, intense ou qui dure, consultez d'abord un médecin." },
+    { "theme": "Pratique", "question": "Les séances sont-elles remboursées ?", "reponse": "La Sécurité sociale ne les rembourse pas. Certaines mutuelles participent dans le cadre des médecines douces : vérifiez votre contrat." }
+  ]
+}
