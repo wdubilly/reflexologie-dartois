@@ -18,6 +18,8 @@ const cheminsImages = {
         const html = readFileSync(racine + f, 'utf8');
         const sortie = html
           .replaceAll('src="/images/', `src="${base}/images/`)
+          // Liens internes écrits dans les articles : /tarifs/ devient /sous-dossier/tarifs/.
+          .replace(/href="(\/(?!\/)[^"]*)"/g, (m, l) => (l === base || l.startsWith(base + '/') ? m : `href="${base}${l}"`))
           // Espaces insécables de la typographie française, hors scripts et styles.
           .replace(/<(script|style)[\s\S]*?<\/\1>|>[^<]+/g, (m) => (m[0] === '<' ? m : m.replace(/ ([:;?!»€])/g, '\u00a0$1').replace(/« /g, '«\u00a0')));
         writeFileSync(racine + f, sortie);
